@@ -1,4 +1,5 @@
 from io import BytesIO
+from pathlib import Path
 import streamlit as st
 from audiorecorder import audiorecorder  # type: ignore
 from dotenv import dotenv_values
@@ -7,14 +8,20 @@ from openai import OpenAI
 from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct, Distance, VectorParams
 
+st.set_page_config(page_title="Audio Notatki", layout="centered")
 
 env = dotenv_values(".env")
 ### Secrets using Streamlit Cloud Mechanism
 # https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management
-if 'QDRANT_URL' in st.secrets:
-    env['QDRANT_URL'] = st.secrets['QDRANT_URL']
-if 'QDRANT_API_KEY' in st.secrets:
-    env['QDRANT_API_KEY'] = st.secrets['QDRANT_API_KEY']
+SECRETS_PATHS = [
+    Path(".streamlit/secrets.toml"),             # w folderze aplikacji
+    Path.home() / ".streamlit" / "secrets.toml",  # w folderze domowym
+]
+if any(p.exists() for p in SECRETS_PATHS):
+    if 'QDRANT_URL' in st.secrets:
+        env['QDRANT_URL'] = st.secrets['QDRANT_URL']
+    if 'QDRANT_API_KEY' in st.secrets:
+        env['QDRANT_API_KEY'] = st.secrets['QDRANT_API_KEY']
 ###
 
 EMBEDDING_MODEL = "text-embedding-3-large"
@@ -128,8 +135,6 @@ def list_notes_from_db(query=None):
 #
 # MAIN
 #
-st.set_page_config(page_title="Audio Notatki", layout="centered")
-
 # OpenAI API key protection
 if not st.session_state.get("openai_api_key"):
     if "OPENAI_API_KEY" in env:
