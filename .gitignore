@@ -3,5 +3,4 @@ environment.yml
 *.ipynb
 *__app*.py
 .vscode
-readme.md
 *_original.txt
