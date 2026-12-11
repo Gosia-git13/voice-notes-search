@@ -8,7 +8,7 @@ from openai import OpenAI
 from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct, Distance, VectorParams
 
-st.set_page_config(page_title="Audio Notatki", layout="centered")
+st.set_page_config(page_icon="🎙️",page_title="Audio Notatki", layout="centered")
 
 env = dotenv_values(".env")
 ### Secrets using Streamlit Cloud Mechanism
