@@ -8,7 +8,10 @@ from openai import OpenAI
 from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct, Distance, VectorParams
 
-st.set_page_config(page_icon="🎙️",page_title="Audio Notatki", layout="centered")
+APP_ICON = "🎙️"
+APP_TITLE = "Audio Notatki"
+
+st.set_page_config(page_icon=APP_ICON, page_title=APP_TITLE, layout="centered")
 
 env = dotenv_values(".env")
 ### Secrets using Streamlit Cloud Mechanism
@@ -162,7 +165,7 @@ if "note_text" not in st.session_state:
 if "note_audio_text" not in st.session_state:
     st.session_state["note_audio_text"] = ""
 
-st.title("Audio Notatki")
+st.title(f"{APP_ICON} {APP_TITLE}")
 assure_db_collection_exists()
 add_tab, search_tab = st.tabs(["Dodaj notatkę", "Wyszukaj notatkę"])
 with add_tab:
